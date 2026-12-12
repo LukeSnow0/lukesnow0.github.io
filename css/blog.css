@@ -218,3 +218,20 @@ hr {
     margin: 0 7px;
   }
 }
+
+/* Subtle site footer motif */
+.site-motif {
+  margin: 48px 0 28px;
+  padding: 0;
+  border: 0;
+  height: 48px;
+  overflow: hidden;
+  opacity: 0.38;
+}
+.site-motif svg {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: 48px;
+  margin: 0 auto;
+}
