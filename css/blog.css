@@ -226,8 +226,8 @@ hr {
 .site-motif img {
   display: block;
   width: 100%;
-  height: 56px;
+  height: 80px;
   object-fit: cover;
   object-position: center 35%;
-  opacity: 0.9;
+  opacity: 1.0;
 }
