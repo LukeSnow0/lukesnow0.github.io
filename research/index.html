@@ -1,46 +1,71 @@
 <html>
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LKV590FJ1S"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-LKV590FJ1S');
+    </script>
+
     <title>Research</title>
     <meta charset='UTF-8'>
     <meta content='width=device-width, initial-scale=1' name='viewport'/>
 
-    <meta name='description' content="Luke Snow's site.">
-    <!-- A decent browser will parse this fine:
-         https://webmasters.stackexchange.com/questions/92744. -->
+    <meta name='description' content="Luke Snow's research in stochastic analysis, algorithmic game theory, and statistical machine learning.">
     <meta name='keywords' content='
+        mechanism design,
+        algorithmic game theory,
         signal processing,
         machine learning,
+        stochastic analysis,
+        generative modeling,
         inverse reinforcement learning,
-        mechanism design,
-        game theory,
-        deep learning,
         Langevin dynamics,
-        intelligent systems
+        neural SDEs
     '>
     <meta name='author' content='Luke Snow'>
 
     <link rel='shortcut icon' href='/assets/website/website.png' />
     <link href='/css/blog.css' rel='stylesheet'/>
-
-    <script type='text/x-mathjax-config'>
-MathJax.Hub.Config({
-  jax: ['input/TeX', 'output/HTML-CSS'],
-  tex2jax: {
-    inlineMath: [ ['$', '$'] ],
-    displayMath: [ ['[[', ']]']],
-    processEscapes: true,
-    skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-    extensions: ['color.js']
-  },
-  messageStyle: 'none',
-  'HTML-CSS': { preferredFont: 'TeX', availableFonts: ['STIX','TeX'] }
-});
-</script>
-
-
-<script type="text/javascript" async
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-MML-AM_CHTML">
-</script>
+    <style>
+      #blog .lede {
+        font-size: 15px;
+        line-height: 1.65em;
+        margin-bottom: 1.2em;
+      }
+      #blog .themes {
+        margin: 0 0 1.6em 1.1em;
+        padding: 0;
+      }
+      #blog .themes li {
+        margin-bottom: 0.35em;
+      }
+      #blog .selected-work {
+        margin-top: 1.8em;
+        padding-top: 0.2em;
+        border-top: 1px solid rgba(0, 0, 0, 0.12);
+      }
+      #blog .selected-work h3 {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 1.4em 0 0.85em;
+        letter-spacing: 0.01em;
+      }
+      #blog .project {
+        margin: 0 0 1.35em;
+      }
+      #blog .project .hook {
+        margin: 0.2em 0 0.25em;
+        color: rgba(0, 0, 0, 0.72);
+      }
+      #blog .project .meta {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45em;
+      }
+    </style>
 </head>
 <body>
     <div class='nav'>
@@ -56,161 +81,66 @@ MathJax.Hub.Config({
     <div id='blog' class='wrap'>
 
     <h2>Research</h2>
-        
-        My research aims to exploit mathematical tools in stochastic analysis, e.g., diffusion-operator theory, stochastic calculus and rough path theory, 
-        to enhance the development and analysis of modern statistical machine learning and signal processing algorithms. This finds application in:
-          <ul>
-            <li>generative modeling</li>
-            <li>inverse reinforcement learning</li>
-            <li>algorithmic game theory</li>
-          </ul>
-        
-        <p>
-            Below are a few representative projects, see my <a href='/publications'>publications</a> for a full list.
 
-        </p> 
-        
-    <br> <br>
-    <hr>    
-        <section class="research-highlight" aria-labelledby="nsde-cubature-title">
-      <center><h3 id="nsde-cubature-title">Efficient Neural SDE Training via Wiener–Space Cubature</h3></center>
+    <p class="lede">
+      I study how modern intelligent systems behave when they are both <i>stochastic</i> and <i>strategic</i>: agents that learn, optimize, and interact under noise. The mathematical core is diffusion modeling and analysis—stochastic calculus, Markov operators, and path-space methods. That core interfaces with goal-oriented multi-agent systems, where the natural language is algorithmic game theory and economics: recovering latent objectives, detecting coordination, and designing mechanisms from data.
+    </p>
 
-          <center>  <img src="/assets/nsde_train.png" 
-                style="width: 100%"/> </center>
-            
-      <p>
-        Neural stochastic differential equations (SDEs) parametrize SDE drift and diffusion vector fields as neural networks, 
-        serving as an emerging expressive framework for time-series generative modeling.
-        They are trained by minimizing an expected loss functional over path space, capturing the discrepancy between induced sample paths and time-series data.
-        We innovate on contemporary training pipelines by introducing a cubature-based loss evaluation that replaces Monte-Carlo path evaluation with a 
-        weighted sum of <i>deterministic ODE solutions</i>. 
-      </p>
-      <p>    
-        This is a fundamental paradigm shift, enabling
-        ultra-efficient neural SDE training by bypassing Brownian path computations, exploiting memory-efficient parallel ODE solvers,
-        and reducing the number of paths needed for a given accuracy. Specifically, we show that this method achieves  <em>O</em>(n<sup>−1</sup>) convergence in path evaluations,
-            outperforming naïve Monte Carlo (<em>O</em>(n<sup>−1/2</sup>)) and quasi–Monte Carlo (<em>O</em>((log n)/n)).
-      </p>
-   <center><img src="/assets/convg_time5.png" 
-                style="width: 50%"/> </center> 
-      <p>
-        Mathematically, these guarantees are enabled by novel extensions of Wiener–space cubature guarantees to
-        <i>Lipschitz–nonlinear path functionals</i> necessary for diffusion training, yielding rigorous error bounds
-        for approximating expected objectives by deterministic ODE evaluations. 
-      </p>
-            
+    <p>This program has three interlocking parts:</p>
+    <ul class="themes">
+      <li><b>Diffusion foundations</b> — rigorous modeling and analysis of continuous-time stochastic dynamics, including neural SDEs, Langevin algorithms, and cubature methods for generative modeling and inference</li>
+      <li><b>Inverse learning in strategic systems</b> — recovering costs, rewards, and utilities of optimizing agents from noisy observations (adaptive / multi-agent inverse reinforcement learning)</li>
+      <li><b>Data-driven mechanism design</b> — using revealed-preference ideas to redesign games from observed equilibria, so that non-cooperative play yields socially desirable outcomes—even when utilities are unobserved</li>
+    </ul>
 
+    <p>
+      Full list on the <a href='/publications'>publications</a> page.
+    </p>
 
-        <span class="authors">Luke Snow, Vikram Krishnamurthy  </span><br>
-        <span class="title">Efficient Neural SDE Training using Wiener-Space Cubature </span><br>
-        <span class="venue">arXiv:2502.12395</span>, 2025
-        <a class='label pdf-label' href='https://arxiv.org/abs/2502.12395'>[pdf]</a>
-    </section>
-        
-    <br> <br>
-    <hr>
-        
-         <section class="research-highlight" aria-labelledby="passive-langevin-dynamics">
-      <center><h3 id="nsde-cubature-title">Passive Langevin Dynamics for Adaptive Inverse Reinforcement Learning</h3></center>
-        <p> 
-            <center><img src="/assets/PSGLD.png" 
-                style="width: 80%"/></center>
+    <div class="selected-work">
+      <h3>Selected work</h3>
+
+      <div class="project">
+        <span class="title">Data-Driven Mechanism Design using Multi-Agent Revealed Preferences</span>
+        <p class="hook">Adaptively redesign a game from observed Nash equilibria alone—without observing agent utilities.</p>
+        <p class="meta">
+          <span class="authors">Luke Snow, Vikram Krishnamurthy</span> ·
+          <span class="venue">arXiv:2404.15391</span>, 2024
+          <a class='label pdf-label' href='https://arxiv.org/abs/2404.15391'>[pdf]</a>
         </p>
-        <p>
-        Suppose an agent enacts a stochastic optimization algorithm to minimize a cost function. By observing sequential noisy gradients from this process, how can 
-        we (an external observer) reconstruct this cost function in its entirety? This is a generalized transient-learning analog of inverse reinforcement learning (IRL), in which the reward function 
-        of a reinforcement learning agent is recovered by observing optimal policy evaluations.</p>
-        <p>
+      </div>
 
-        We develop a <i>passive</i> stochastic gradient Langevin dynamics (PSGLD) algorithm which accomplishes this adaptive IRL objective, and provide sample complexity bounds for the cost function reconstruction accuracy,  
-        exploiting tools in the theory of Markov diffusion operators. 
+      <div class="project">
+        <span class="title">Multi-Agent Inverse Reinforcement Learning for Radar-based Detection of Pareto-Efficient UAV Coordination</span>
+        <p class="hook">Detect and reconstruct coordinated multi-UAV behavior from noisy radar observations via Pareto-efficient inverse learning.</p>
+        <p class="meta">
+          <span class="authors">Luke Snow, Vikram Krishnamurthy</span> ·
+          <span class="venue">IEEE Transactions on Aerospace and Electronic Systems</span>, 2025
+          <a class='label pdf-label' href='/assets/Snow_TAES_final.pdf'>[pdf]</a>
         </p>
-        <p> 
-            <center><img src="/assets/CMDP_plot_a.png" 
-                style="width: 45%"/>  <img src="/assets/CMDP_plot_b.png" 
-                style="width: 45%"/></center> <br>
-           <center><img src="/assets/CMDP_plot_c.png" 
-                style="width: 90%"/> </center> 
-        </p> 
-             
+      </div>
 
-            <span class="authors">Luke Snow, Vikram Krishnamurthy  </span><br>
-            <span class="title">Finite-Sample Bounds for Adaptive Inverse Reinforcement Learning using Passive Langevin Dynamics </span><br>
-            <span class="venue">IEEE Transactions on Information Theory</span>, 2025
-            <a class='label pdf-label' href='https://ieeexplore.ieee.org/abstract/document/10943244'>[pdf]</a>
-    </section>
-        
-    <br> <br>
-
-    <hr>
-        <section class="research-highlight" aria-labelledby="mechanism-design">
-      <center><h3 id="nsde-cubature-title">Data-Driven Mechanism Design using Multi-Agent Revealed Preferences</h3></center>
-
-        <p> 
-           <center><img src="/assets/MD.png" 
-                style="width: 45%"/> </center> 
+      <div class="project">
+        <span class="title">Finite-Sample Bounds for Adaptive Inverse Reinforcement Learning using Passive Langevin Dynamics</span>
+        <p class="hook">Recover an unknown cost from noisy gradients of an optimizing agent, with finite-sample guarantees from diffusion-operator theory.</p>
+        <p class="meta">
+          <span class="authors">Luke Snow, Vikram Krishnamurthy</span> ·
+          <span class="venue">IEEE Transactions on Information Theory</span>, 2025
+          <a class='label pdf-label' href='https://ieeexplore.ieee.org/abstract/document/10943244'>[pdf]</a>
         </p>
-        <p>
-                The stable behavior of strategically interacting multi-agent systems is captured by equilibria concepts such as Nash equilibria. However, non-cooperative strategic equilibria often degrade
-            the performance (utility attained) of each agent in the system. A goal of mechanism design is to fashion the game structure (mapping from agent actions to outcomes) such that 
-            <em> non-cooperative interactions lead to outcomes which maximize the performance (utility) of all agents</em>. 
+      </div>
+
+      <div class="project">
+        <span class="title">Efficient Neural SDE Training using Wiener-Space Cubature</span>
+        <p class="hook">Replace Monte Carlo path sampling with deterministic ODE cubature to train neural SDEs faster and with sharper error rates.</p>
+        <p class="meta">
+          <span class="authors">Luke Snow, Vikram Krishnamurthy</span> ·
+          <span class="venue">arXiv:2502.12395</span>, 2025
+          <a class='label pdf-label' href='https://arxiv.org/abs/2502.12395'>[pdf]</a>
         </p>
-        
-        <p>
-            We provide a novel algorithmic approach to accomplishing mechanism design adaptively, by iteratively interacting with the system and observing Nash equilibria. Our framework allows for mechanism
-            design to be achieved <em> even when the designer has no observation of the agent utilities</em>. We exploit tools from microeconomic revealed preference theory.
+      </div>
+    </div>
 
-       </p>
-              <center><img src="/assets/AMD.png" 
-                style="width: 40%"/> </center> 
-        <p> 
-
-            <span class="authors">Luke Snow, Vikram Krishnamurthy </span><br>
-             <span class="title">Data-Driven Mechanism Design using Multi-Agent Revealed Preferences </span><br>
-             <span class="venue">arXiv:2404.15391</span>, 2024
-             <a class='label pdf-label' href='https://arxiv.org/abs/2404.15391'>[pdf]</a>
-         </p> 
-            </section>
-
-
-            <br> <br>
-    <hr>
-    <section class="research-highlight" aria-labelledby="multi-agent-irl-uav">
-      <center><h3 id="multi-agent-irl-uav">Multi-Agent Inverse Reinforcement Learning for Detection of Pareto-Efficient UAV Coordination</h3></center>
-
-      <p>
-        <center><img src="/assets/MultiUAV_2.png" style="width: 40%"/></center>
-      </p>
-
-      <p>
-        How can an external observer determine whether a multi-agent autonomous system is truly coordinating, and if so,
-        recover the hidden objectives driving that coordination? In this work, we study this question in the setting of
-        radar-based sensing of UAV networks. We model coordinated behavior as <i>Pareto-efficient multi-objective optimization</i>
-        under shared sensing and detectability constraints, and develop an inverse-learning framework for testing whether
-        observed multi-agent responses are consistent with such coordination.
-      </p>
-
-      <p>
-        The approach yields <i>necessary and sufficient conditions</i> for a dataset to be rationalizable by Pareto-efficient
-        behavior, reducing coordination detection to the feasibility of a linear program in the spirit of revealed preference theory.
-        When measurements are noisy, we further derive a statistical detector with provable control of Type-I error, allowing robust
-        identification of coordinated behavior from corrupted radar observations.
-      </p>
-
-      <p>
-        Beyond detection, we develop a <i>distributionally robust utility reconstruction</i> procedure that estimates the latent
-        utilities of individual agents while minimizing worst-case reconstruction error over a Wasserstein ambiguity set. This
-        provides interpretable and predictive models of collective UAV behavior, and more broadly yields a framework for inverse
-        learning in strategic multi-agent systems observed through noisy sensors.
-      </p>
-
-      <span class="authors">Luke Snow, Vikram Krishnamurthy</span><br>
-      <span class="title">Multi-Agent Inverse Reinforcement Learning for Radar-based Detection of Pareto-Efficient UAV Coordination</span><br>
-      <span class="venue">IEEE Transactions on Aerospace and Electronic Systems</span>, 2025
-      <a class='label pdf-label' href='/assets/Snow_TAES_final.pdf'>[pdf]</a>
-    </section>
-        
-                
     </div>
 </body>
 </html>
