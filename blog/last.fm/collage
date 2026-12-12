@@ -52,9 +52,11 @@ MathJax.Hub.Config({
     </ul>
 </div>
     <div id='blog' class='wrap'>
-        my music taste, via last.fm: 
 
-        image here
+        <div class='wrap article'>
+        <div class="figure">
+    <img src="/assets/collage.jpeg" style="width: 100%" />
+</div>
 
     </div>
 </body>
