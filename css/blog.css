@@ -234,12 +234,3 @@ hr {
   object-position: center 55%;
   opacity: 1.0;
 }
-
-#blog .project .thumb {
-  flex: 0 0 96px;
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-  border-radius: 2px;
-  background: rgba(0, 0, 0, 0.04);
-}
