@@ -101,22 +101,27 @@
       In particular, I work to both characterize the fundamental limits of behavioral optimization in these settings, and to use
       these characterizations to inform and analyze the effectiveness of inverse problems: inferring and controlling
       agentic dynamics, objectives or interaction protocols, from noisy, incomplete observations. Mathematically, I have found 
-      tools from stochastic analysis and statistical learning theory particularly useful for this agenda, and I'm interested in 
-      interfacing these tools with frameworks in algorithmic game theory and economics, to enable e.g., 
-      recovery of latent objectives, detection of multi-agent coordination, and design of optimal mechanisms from data.
+      tools from stochastic analysis, statistical learning theory, stochastic control theory and algorithmic game theory particularly useful for this agenda.
+      At the interface between these fields is a rich mathematical toolkit that is becoming increasingly relevant in enabling the analysis of 
+      modern agentic systems; systems which adaptively learn, optimize individualized or private objectives, and interact with one another 
+      in a complex technological ecosystem. For instance, my work has provided algorithms with sample complexity and robustness guarantees for
+      adaptive inverse reinforcement learning, neural-based stochastic dynamical systems learning, multi-agent coordination detection and latent
+      objective recovery, data-driven game-theoretic mechanism design, and nonlinear stochastic filtering. The overarching goal is to provide   
+      a theoretical harness which can help ensure the efficient, safe, socio-economically fair, and robust deployment of modern agentic
+      systems. 
     </p>
 
-<p>This program has three interlocking parts:</p>
+<p>This program has three tiered and interlocking parts:</p>
 <ul class="themes">
-  <li><b>Diffusion foundations</b>: rigorous modeling and analysis of continuous-time stochastic
-    dynamics, including neural SDEs, Langevin algorithms, and cubature methods for generative
-    modeling and inference</li>
-  <li><b>Inverse learning in strategic systems</b>: recovering costs, rewards, and utilities of
-    optimizing agents from noisy observations, even while those agents are still learning
-    (adaptive / multi-agent inverse reinforcement learning)</li>
-  <li><b>Data-driven mechanism design</b>: using revealed-preference ideas to redesign games from
-    observed equilibria, so that non-cooperative play yields socially desirable outcomes, even
-    when utilities are unobserved</li>
+  <li><b>[Tier 1] Diffusion foundations</b>: rigorous modeling and analysis of continuous-time stochastic
+    dynamics, including neural SDEs, Langevin algorithms, and rough-path theoretic methods, for generative
+    modeling, sampling and inference.</li>
+  <li><b>[Tier 2] Inverse learning in strategic systems</b>: recovering objectives and interaction structures of
+    optimizing agents from noisy observations, even if those agents are non-stationary or comprise a multi-agent network
+    (adaptive / multi-agent inverse reinforcement learning) </li>
+  <li><b>[Tier 3] Robust control of agentic decision processes</b>: using revealed-preference and stochastic control methods 
+    to adaptively design optimal game interaction protocols from observed equilibria (mechanism design), and to control/safeguard adaptive 
+    agentic (human, LLM, socio-economic agent) decisions.< </li>
 </ul>
 
     <div class="selected-work">
