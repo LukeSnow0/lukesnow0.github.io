@@ -100,15 +100,15 @@
       (agentic, RL, diffusion-based, or socio-economic) systems behave under both <i>stochasticity</i> and <i>strategic incentives</i>.
       In particular, I work to both characterize the fundamental limits of behavioral optimization in these settings, and to use
       these characterizations to inform and analyze the effectiveness of inverse problems: inferring and controlling
-      agentic dynamics, objectives or interaction protocols, from noisy, incomplete observations. Mathematically, I have found 
-      tools from stochastic analysis, statistical learning theory, stochastic control theory and algorithmic game theory particularly useful for this agenda.
-      At the interface between these fields is a rich mathematical toolkit that is becoming increasingly relevant in enabling the analysis of 
+      agentic dynamics, objectives or interaction protocols, from noisy, incomplete observations. <br> Mathematically, I've found 
+      tools from stochastic analysis, statistical learning theory, stochastic control and algorithmic game theory particularly useful for this agenda.
+      The interface between these fields is becoming increasingly relevant in enabling the analysis of 
       modern agentic systems; systems which adaptively learn, optimize individualized or private objectives, and interact with one another 
-      in a complex technological ecosystem. For instance, my work has provided algorithms with sample complexity and robustness guarantees for
+      in a complex technological ecosystem. More specifically, my work has provided algorithms with sample complexity and robustness guarantees for
       adaptive inverse reinforcement learning, neural-based stochastic dynamical systems learning, multi-agent coordination detection and latent
       objective recovery, data-driven game-theoretic mechanism design, and nonlinear stochastic filtering. The overarching goal is to provide   
-      a theoretical harness which can help ensure the efficient, safe, socio-economically fair, and robust deployment of modern agentic
-      systems. 
+      a theoretical harness which can help ensure the efficient, safe, socio-economically fair and robust deployment of modern agentic and generative 
+      models. 
     </p>
 
 <p>This program has three tiered and interlocking parts:</p>
@@ -121,7 +121,7 @@
     (adaptive / multi-agent inverse reinforcement learning) </li>
   <li><b>[Tier 3] Robust control of agentic decision processes</b>: using revealed-preference and stochastic control methods 
     to adaptively design optimal game interaction protocols from observed equilibria (mechanism design), and to control/safeguard adaptive 
-    agentic (human, LLM, socio-economic agent) decisions.< </li>
+    agentic (human, LLM, socio-economic agent) decisions. </li>
 </ul>
 
     <div class="selected-work">
@@ -131,9 +131,30 @@
       Full list on my <a href='/publications'>publications</a> page.
     </p>
 
+
+      <div class="project">
+        <span class="title">Finite-Sample Bounds for Adaptive Inverse Reinforcement Learning using Passive Langevin Dynamics</span>
+        <p class="hook">Recover an unknown reward function landscape from noisy gradients of an optimizing agent, with finite-sample guarantees.</p>
+        <p class="meta">
+          <span class="authors">Luke Snow, Vikram Krishnamurthy</span> ·
+          <span class="venue">IEEE Transactions on Information Theory</span>, 2025
+          <a class='label pdf-label' href='https://ieeexplore.ieee.org/abstract/document/10943244'>[pdf]</a>
+        </p>
+      </div>
+
+     <div class="project">
+        <span class="title">Stochastic Dynamics of Generative AI: From Autoregressive Models to Interacting LLM Networks and Neural SDEs</span>
+        <p class="hook">Addresses probabilistic prediction, information exchange, and emergent behavior in interacting networks and path-space generative modeling. </p>
+        <p class="meta">
+          <span class="authors">Vikram Krishnamurthy, Yiming Zhang, Luke Snow</span> ·
+          <span class="venue">IEEE Journal on Selected Topics in Information Theory</span>, 2025
+          <a class='label pdf-label' href='https://arxiv.org/abs/2611.07065'>[pdf]</a>
+        </p>
+      </div>
+
       <div class="project">
         <span class="title">Data-Driven Mechanism Design using Multi-Agent Revealed Preferences</span>
-        <p class="hook">Adaptively redesign a game from observed Nash equilibria alone—without observing agent utilities.</p>
+        <p class="hook">Adaptively design a game-theoretic interaction protocol, from observed Nash equilibria alone—without eliciting agent utilities.</p>
         <p class="meta">
           <span class="authors">Luke Snow, Vikram Krishnamurthy</span> ·
           <span class="venue">arXiv:2404.15391</span>, 2024
@@ -143,7 +164,7 @@
 
       <div class="project">
         <span class="title">Multi-Agent Inverse Reinforcement Learning for Radar-based Detection of Pareto-Efficient UAV Coordination</span>
-        <p class="hook">Detect and reconstruct coordinated multi-UAV behavior from noisy radar observations via Pareto-efficient inverse learning.</p>
+        <p class="hook">Detect and reconstruct coordinated multi-agent (UAV) behavior from noisy observations, via microeconomic revealed preferences.</p>
         <p class="meta">
           <span class="authors">Luke Snow, Vikram Krishnamurthy</span> ·
           <span class="venue">IEEE Transactions on Aerospace and Electronic Systems</span>, 2025
@@ -151,19 +172,19 @@
         </p>
       </div>
 
-      <div class="project">
-        <span class="title">Finite-Sample Bounds for Adaptive Inverse Reinforcement Learning using Passive Langevin Dynamics</span>
-        <p class="hook">Recover an unknown cost from noisy gradients of an optimizing agent, with finite-sample guarantees from diffusion-operator theory.</p>
+     <div class="project">
+        <span class="title">Lyapunov-based Stochastic Stability of a Quantum Decision System for Human-Machine Interaction</span>
+        <p class="hook">Provide theoretical stochastic control-based certificates for human-AI interfacing</p>
         <p class="meta">
-          <span class="authors">Luke Snow, Vikram Krishnamurthy</span> ·
-          <span class="venue">IEEE Transactions on Information Theory</span>, 2025
-          <a class='label pdf-label' href='https://ieeexplore.ieee.org/abstract/document/10943244'>[pdf]</a>
+          <span class="authors">Luke Snow, Shashwat Jain, Vikram Krishnamurthy</span> ·
+          <span class="venue">Automatica</span>, 2024
+          <a class='label pdf-label' href='https://www.sciencedirect.com/science/article/abs/pii/S0005109824001213'>[pdf]</a>
         </p>
       </div>
 
       <div class="project">
         <span class="title">Efficient Neural SDE Training using Wiener-Space Cubature</span>
-        <p class="hook">Replace Monte Carlo path sampling with deterministic ODE cubature to train neural SDEs faster and with sharper error rates.</p>
+        <p class="hook">Replace Monte Carlo path sampling with deterministic ODE cubature to improve sample complexity of neural SDE training.</p>
         <p class="meta">
           <span class="authors">Luke Snow, Vikram Krishnamurthy</span> ·
           <span class="venue">arXiv:2502.12395</span>, 2025
