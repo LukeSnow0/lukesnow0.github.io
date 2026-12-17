@@ -60,13 +60,15 @@
         margin: 0 0 1.35em;
       }
       #blog .project .thumb {
-        flex: 0 0 110px;
-        width: 110px;
-        height: 110px;
-        object-fit: cover;
-        border-radius: 2px;
-        background: rgba(0, 0, 0, 0.04);
-      }
+  flex: 0 0 110px;
+  width: 110px;
+  height: 110px;
+  object-fit: contain;      /* was cover: shows the whole image, no cropping */
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 4px;             /* small margin so the image doesn't touch the edge */
+  box-sizing: border-box;
+}
       #blog .project .body {
         flex: 1;
         min-width: 0;
